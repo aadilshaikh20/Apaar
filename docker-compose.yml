@@ -1,0 +1,28 @@
+# docker compose up --build        then:   docker compose exec server npm run seed
+# App: http://localhost:8080   API docs: http://localhost:8080/api/docs
+services:
+  mongo:
+    image: mongo:7
+    volumes: [mongo-data:/data/db]
+    healthcheck: { test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"], interval: 10s, timeout: 5s, retries: 5 }
+  server:
+    build: ./server
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      MONGO_URI: mongodb://mongo:27017/apaar
+      CLIENT_URL: http://localhost:8080
+      # DEMO VALUES ONLY. Generate real secrets before any shared deployment (see server/.env.example).
+      JWT_ACCESS_SECRET: demo-access-secret-change-me
+      JWT_REFRESH_SECRET: demo-refresh-secret-change-me
+      VERIFY_SECRET: demo-verify-secret-change-me
+      HMAC_SECRET: demo-hmac-secret-change-me
+      ENC_KEY: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+    depends_on: { mongo: { condition: service_healthy } }
+    expose: ["5000"]
+  client:
+    build: ./client
+    ports: ["8080:80"]
+    depends_on: [server]
+volumes:
+  mongo-data:

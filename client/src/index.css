@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer components {
+  .btn { @apply inline-flex items-center justify-center rounded-sm bg-accent px-3.5 py-2 text-sm font-semibold text-white hover:bg-accent-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50; }
+  .btn-ghost { @apply inline-flex items-center justify-center rounded-sm border border-rule bg-white px-3 py-1.5 text-sm font-medium hover:bg-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent; }
+  .input { @apply w-full rounded-sm border border-rule bg-white px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent; }
+  .label { @apply mb-1 block text-sm font-medium; }
+  .err { @apply mt-1 text-xs text-danger; }
+  .panel { @apply border border-rule bg-white; }
+  th { @apply bg-paper px-3 py-2 text-left text-xs font-semibold; }
+  td { @apply border-t border-rule px-3 py-2 text-sm; }
+}
