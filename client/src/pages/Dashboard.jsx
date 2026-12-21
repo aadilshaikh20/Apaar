@@ -7,8 +7,8 @@ import { Alert, Badge, Panel, Stat, Table } from '../components/ui';
 
 const COLORS = { approved: '#8A97A8', actual: '#0B6E6E' };
 const Chart = ({ data, xKey }) => (
-  <ResponsiveContainer width="100%" height={280}>
-    <BarChart data={data}><CartesianGrid strokeDasharray="3 3" stroke="#CBD3DC" /><XAxis dataKey={xKey} tick={{ fontSize: 11 }} /><YAxis tick={{ fontSize: 11 }} /><Tooltip /><Legend />
+  <ResponsiveContainer width="100%" height={300}>
+    <BarChart data={data}><CartesianGrid strokeDasharray="3 3" stroke="#CBD3DC" /><XAxis dataKey={xKey} tick={{ fontSize: 11 }} interval={0} angle={-25} textAnchor="end" height={70} /><YAxis tick={{ fontSize: 11 }} width={40} /><Tooltip /><Legend />
       <Bar dataKey="approved" name="Approved intake" fill={COLORS.approved} /><Bar dataKey="actual" name="Active enrolment" fill={COLORS.actual} /></BarChart>
   </ResponsiveContainer>
 );
@@ -22,14 +22,14 @@ function National() {
   return (
     <>
       <div className="flex flex-wrap items-end gap-3">
-        <h1 className="mr-auto text-2xl font-semibold">National overview</h1>
-        <label className="text-sm">State<select className="input mt-1" value={f.state} onChange={(e) => setF({ ...f, state: e.target.value })}><option value="">All states</option>{states.map((s) => <option key={s}>{s}</option>)}</select></label>
-        <label className="text-sm">Academic year<select className="input mt-1" value={f.academicYear} onChange={(e) => setF({ ...f, academicYear: e.target.value })}><option value="">All years</option>{['2022-23', '2023-24', '2024-25'].map((y) => <option key={y}>{y}</option>)}</select></label>
+        <h1 className="w-full text-xl font-semibold sm:mr-auto sm:w-auto sm:text-2xl">National overview</h1>
+        <label className="w-full text-sm sm:w-auto">State<select className="input mt-1" value={f.state} onChange={(e) => setF({ ...f, state: e.target.value })}><option value="">All states</option>{states.map((s) => <option key={s}>{s}</option>)}</select></label>
+        <label className="w-full text-sm sm:w-auto">Academic year<select className="input mt-1" value={f.academicYear} onChange={(e) => setF({ ...f, academicYear: e.target.value })}><option value="">All years</option>{['2022-23', '2023-24', '2024-25'].map((y) => <option key={y}>{y}</option>)}</select></label>
       </div>
       <Alert>{error}</Alert>
       {loading && !data ? <p>Loading dashboard...</p> : data && (
         <>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3 xl:grid-cols-5">
             <Stat label="Institutions" value={data.totals.institutions} /><Stat label="Student records" value={data.totals.students.toLocaleString()} />
             <Stat label="Approved intake" value={data.totals.approvedIntake.toLocaleString()} /><Stat label="Active enrolment" value={data.totals.activeEnrolment.toLocaleString()} />
             <Stat label="Seats over intake" value={data.totals.overIntakeSeats} tone={data.totals.overIntakeSeats ? 'bad' : undefined} />
@@ -61,11 +61,11 @@ function Institution() {
   if (loading && !data) return <p>Loading dashboard...</p>;
   return (
     <>
-      <h1 className="text-2xl font-semibold">Your institution</h1>
+      <h1 className="text-xl font-semibold sm:text-2xl">Your institution</h1>
       <Alert>{error}</Alert>
       {data && (
         <>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3 xl:grid-cols-5">
             <Stat label="Student records" value={data.totals.students} /><Stat label="Approved intake" value={data.totals.approvedIntake} />
             <Stat label="Active enrolment" value={data.totals.activeEnrolment} /><Stat label="Seat utilisation" value={data.totals.seatUtilisation + '%'} tone={data.totals.seatUtilisation > 100 ? 'bad' : undefined} />
             <Stat label="Pending validation issues" value={data.totals.openIssues} tone={data.totals.openIssues ? 'warn' : undefined} />

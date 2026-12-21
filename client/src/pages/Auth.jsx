@@ -7,6 +7,7 @@ import { Navigate } from 'react-router-dom';
 import { login } from '../store';
 import api, { errMsg } from '../api';
 import { Alert, Field } from '../components/ui';
+import Logo from '../components/Logo';
 
 const loginSchema = z.object({ email: z.string().email('Enter a valid email'), password: z.string().min(1, 'Enter your password') });
 
@@ -33,13 +34,15 @@ export default function Auth() {
   };
 
   return (
-    <div className="grid min-h-screen md:grid-cols-[1.1fr_1fr]">
-      <div className="hidden bg-ink p-12 text-white md:flex md:flex-col md:justify-end">
-        <h1 className="max-w-md text-4xl font-bold leading-tight">One identifier. One verified record per student.</h1>
+    <div className="grid min-h-dvh lg:grid-cols-[1.1fr_1fr]">
+      <div className="hidden bg-ink p-12 text-white lg:flex lg:flex-col lg:justify-end">
+        <div className="mb-auto"><Logo size={48} /></div>
+        <h1 className="max-w-md text-3xl font-bold leading-tight xl:text-4xl">One identifier. One verified record per student.</h1>
         <p className="mt-4 max-w-md text-white/75">Institutions upload by APAAR ID, the registry validates, and authorised parties verify with the student's consent.</p>
       </div>
-      <div className="flex items-center justify-center p-6">
+      <div className="flex items-center justify-center p-5 sm:p-8">
         <div className="w-full max-w-sm">
+          <div className="mb-8 lg:hidden"><Logo light={false} /></div>
           <h2 className="mb-1 text-2xl font-semibold">{mode === 'login' ? 'Sign in' : mode === 'forgot' ? 'Reset your password' : 'Choose a new password'}</h2>
           <p className="mb-5 text-sm text-ink/70">Student? <a className="font-medium text-accent underline" href="/consent">Manage who can verify your record</a></p>
           <Alert tone={msg.tone}>{msg.text}</Alert>

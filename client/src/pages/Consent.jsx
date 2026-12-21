@@ -13,7 +13,7 @@ export default function Consent() {
   };
   const load = async () => setList((await api.post('/consent/list', id)).data);
   return (
-    <div className="mx-auto max-w-3xl space-y-5 p-6">
+    <div className="mx-auto max-w-3xl space-y-4 p-4 sm:space-y-5 sm:p-6">
       <header><a href="/login" className="text-sm text-accent underline">Staff sign in</a><h1 className="mt-2 text-2xl font-semibold">Who can verify your academic record?</h1>
         <p className="text-sm text-ink/70">Enter your APAAR ID and date of birth. Nobody can verify your record unless you allow them here, and you can withdraw permission at any time.</p></header>
       <Panel title="Your details">

@@ -76,7 +76,7 @@ export default function Issues() {
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value, page: 1 });
   return (
     <>
-      <h1 className="text-2xl font-semibold">Validation issues</h1>
+      <h1 className="text-xl font-semibold sm:text-2xl">Validation issues</h1>
       {active && <ResolvePanel key={active._id || active.id} issue={active} onClose={() => setActive(null)} onDone={() => { setActive(null); reload(); }} />}
       <Panel actions={<>
         <select className="input" value={f.status} onChange={set('status')}><option value="">Any status</option><option>OPEN</option><option>RESOLVED</option><option>IGNORED</option></select>

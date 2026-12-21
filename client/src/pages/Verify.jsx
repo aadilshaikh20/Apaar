@@ -20,7 +20,7 @@ export default function Verify() {
   };
   return (
     <>
-      <h1 className="text-2xl font-semibold">Verify a student record</h1>
+      <h1 className="text-xl font-semibold sm:text-2xl">Verify a student record</h1>
       {role === 'VERIFIER' && (
         <Panel title="New verification request">
           <p className="mb-3 text-sm text-ink/70">Verification works only if the student has granted you consent. Every request is logged.</p>

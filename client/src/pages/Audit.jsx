@@ -7,7 +7,7 @@ export default function Audit() {
   const { data, loading, error } = useApi('/audit', { ...f, action: f.action || undefined, entity: f.entity || undefined, limit: 25 });
   return (
     <>
-      <h1 className="text-2xl font-semibold">Audit trail</h1>
+      <h1 className="text-xl font-semibold sm:text-2xl">Audit trail</h1>
       <Panel actions={<>
         <select className="input" value={f.entity} onChange={(e) => setF({ ...f, entity: e.target.value, page: 1 })}><option value="">Any record type</option>{['Student', 'Institution', 'User', 'Consent', 'ValidationIssue'].map((x) => <option key={x}>{x}</option>)}</select>
         <input className="input" placeholder="Action, e.g. STUDENT_UPDATED" value={f.action} onChange={(e) => setF({ ...f, action: e.target.value.toUpperCase(), page: 1 })} /></>}>

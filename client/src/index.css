@@ -1,13 +1,21 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { overflow-x: hidden; min-height: 100dvh; }
+  img, svg { max-width: 100%; }
+  :focus-visible { outline: 2px solid #0B6E6E; outline-offset: 2px; }
+}
 @layer components {
-  .btn { @apply inline-flex items-center justify-center rounded-sm bg-accent px-3.5 py-2 text-sm font-semibold text-white hover:bg-accent-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50; }
-  .btn-ghost { @apply inline-flex items-center justify-center rounded-sm border border-rule bg-white px-3 py-1.5 text-sm font-medium hover:bg-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent; }
-  .input { @apply w-full rounded-sm border border-rule bg-white px-3 py-2 text-sm focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent; }
+  .btn { @apply min-h-[40px] inline-flex items-center justify-center rounded-sm bg-accent px-3.5 py-2 text-sm font-semibold text-white hover:bg-accent-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50; }
+  .btn-ghost { @apply min-h-[36px] inline-flex items-center justify-center rounded-sm border border-rule bg-white px-3 py-1.5 text-sm font-medium hover:bg-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent; }
+  .input { @apply w-full rounded-sm border border-rule bg-white px-3 py-2 text-base sm:text-sm focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent; }
   .label { @apply mb-1 block text-sm font-medium; }
   .err { @apply mt-1 text-xs text-danger; }
   .panel { @apply border border-rule bg-white; }
-  th { @apply bg-paper px-3 py-2 text-left text-xs font-semibold; }
-  td { @apply border-t border-rule px-3 py-2 text-sm; }
+  th { @apply whitespace-nowrap bg-paper px-2 py-2 text-left text-xs font-semibold sm:px-3; }
+  td { @apply border-t border-rule px-2 py-2 text-sm sm:px-3; }
 }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+@media print { aside, header, .btn, .btn-ghost { display: none !important; } body { background: #fff; } }

@@ -80,8 +80,8 @@ function BulkUpload({ institutions, isAicte, onDone }) {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-end gap-3">
-        {isAicte && <label className="text-sm">Institution<select className="input mt-1" value={inst} onChange={(e) => setInst(e.target.value)}>{institutions.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}</select></label>}
-        <label className="text-sm">CSV or Excel file<input className="input mt-1" type="file" accept=".csv,.xlsx,.xls" onChange={(e) => setFile(e.target.files[0])} /></label>
+        {isAicte && <label className="w-full text-sm sm:w-auto">Institution<select className="input mt-1" value={inst} onChange={(e) => setInst(e.target.value)}>{institutions.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}</select></label>}
+        <label className="w-full text-sm sm:w-auto">CSV or Excel file<input className="input mt-1" type="file" accept=".csv,.xlsx,.xls" onChange={(e) => setFile(e.target.files[0])} /></label>
         <button className="btn-ghost" disabled={!file} onClick={() => run(true)}>Preview and validate</button>
         <button className="btn" disabled={!file || !rep?.dryRun} onClick={() => run(false)}>Upload valid rows</button>
         <button className="btn-ghost" onClick={() => download('/students/template', {}, 'student-upload-template.csv')}>Download template</button>
@@ -115,14 +115,14 @@ export default function Students() {
   const tabs = [['list', 'Records'], ...(canWrite ? [['add', 'Add one student'], ['bulk', 'Bulk upload']] : [])];
   return (
     <>
-      <h1 className="text-2xl font-semibold">Students</h1>
+      <h1 className="text-xl font-semibold sm:text-2xl">Students</h1>
       <div className="flex gap-1 border-b border-rule">{tabs.map(([k, l]) => <button key={k} onClick={() => { setTab(k); setEdit(null); }} className={`px-4 py-2 text-sm ${tab === k ? 'border-b-2 border-accent font-semibold' : 'text-ink/70'}`}>{l}</button>)}</div>
       {tab === 'add' && institutions.length > 0 && <Panel title="Add a student"><StudentForm institutions={institutions} isAicte={isAicte} onDone={reload} /></Panel>}
       {tab === 'bulk' && institutions.length > 0 && <Panel title="Bulk upload"><BulkUpload institutions={institutions} isAicte={isAicte} onDone={reload} /></Panel>}
       {tab === 'list' && (
         <>
           {edit && <Panel title={`Edit ${edit.apaarId}`} actions={<button className="btn-ghost" onClick={() => setEdit(null)}>Close</button>}><StudentForm key={edit.id} institutions={institutions} initial={edit} onDone={reload} /></Panel>}
-          <Panel title="Records" actions={<input className="input !w-56" placeholder="Search by APAAR ID prefix" value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} />}>
+          <Panel title="Records" actions={<input className="input sm:!w-56" placeholder="Search by APAAR ID prefix" value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} />}>
             <Alert>{error}</Alert>
             {loading && !data ? <p>Loading...</p> : (
               <>

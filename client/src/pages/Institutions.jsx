@@ -33,7 +33,7 @@ function Manage({ inst, canWrite, onSaved }) {
             </div>
             <div>
               <h3 className="mb-2 font-semibold">Webhook on validation completion</h3>
-              <div className="flex gap-2"><input className="input" placeholder="https://your-system.example/hook" value={hook} onChange={(e) => setHook(e.target.value)} /><button className="btn" onClick={() => call(() => api.put(`/institutions/${inst.id}/webhook`, { webhookUrl: hook }), 'Webhook saved.')}>Save</button></div>
+              <div className="flex flex-col gap-2 sm:flex-row"><input className="input" placeholder="https://your-system.example/hook" value={hook} onChange={(e) => setHook(e.target.value)} /><button className="btn" onClick={() => call(() => api.put(`/institutions/${inst.id}/webhook`, { webhookUrl: hook }), 'Webhook saved.')}>Save</button></div>
             </div>
           </div>
         </>
@@ -46,7 +46,7 @@ export default function Institutions() {
   const { data, loading, error, reload } = useApi('/institutions');
   return (
     <>
-      <h1 className="text-2xl font-semibold">Institutions and approved intake</h1>
+      <h1 className="text-xl font-semibold sm:text-2xl">Institutions and approved intake</h1>
       <Alert>{error}</Alert>
       {loading && !data ? <p>Loading...</p> : (data || []).map((i) => <Manage key={i.id + JSON.stringify(i.courses).length} inst={i} canWrite={role !== 'AUDITOR'} onSaved={reload} />)}
     </>
