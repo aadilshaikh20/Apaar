@@ -62,6 +62,7 @@ router.get('/students/:id/history', authorize(A, I, U), stu.history);
 router.get('/students/:id/certificate', authorize(A, I), stu.certificate);
 
 router.get('/issues', authorize(A, I, U), issues.list);
+router.get('/issues/:id', authorize(A, I, U), issues.get);
 router.patch('/issues/:id', authorize(A, I), validate(S.issueUpdate), issues.update);
 
 router.get('/dashboard/aicte', authorize(A, U), dash.aicte);

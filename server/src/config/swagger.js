@@ -27,7 +27,7 @@ module.exports = {
     '/students/{id}/history': { get: op('Edit history', 'Students', { params: ['id'] }) },
     '/students/{id}/certificate': { get: op('PDF certificate with QR', 'Students', { params: ['id'] }) },
     '/issues': { get: op('Validation issues', 'Validation', { query: ['status', 'type', 'severity', 'page'] }) },
-    '/issues/{id}': { patch: op('Resolve / ignore issue', 'Validation', { params: ['id'], body: 'json' }) },
+    '/issues/{id}': { get: op('Issue with student and intake context', 'Validation', { params: ['id'] }), patch: op('Resolve / ignore issue', 'Validation', { params: ['id'], body: 'json' }) },
     '/dashboard/aicte': { get: op('National dashboard', 'Dashboards', { query: ['state', 'academicYear'] }) },
     '/dashboard/institution': { get: op('Institution dashboard', 'Dashboards', { query: ['institutionId'] }) },
     '/dashboard/risk': { get: op('Institution risk scores', 'Dashboards', { query: ['state'] }) },

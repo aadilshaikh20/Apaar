@@ -24,6 +24,7 @@ module.exports = {
   consentGrant: z.object({ apaarId: z.string().regex(/^\d{12}$/), dob: z.string().min(8), verifierEmail: z.string().email(), days: z.number().int().min(1).max(365).default(30) }),
   consentRevoke: z.object({ apaarId: z.string().regex(/^\d{12}$/), dob: z.string().min(8), consentId: z.string().optional() }),
   consentList: z.object({ apaarId: z.string().regex(/^\d{12}$/), dob: z.string().min(8) }),
-  issueUpdate: z.object({ status: z.enum(['OPEN', 'RESOLVED', 'IGNORED']) }),
+  issueUpdate: z.object({ status: z.enum(['OPEN', 'RESOLVED', 'IGNORED']), note: z.string().min(5, 'Write a note (at least 5 characters)').max(500).optional() })
+    .refine((v) => v.status === 'OPEN' || v.note, { message: 'A note is required when resolving or ignoring', path: ['note'] }),
   integrationStudents: z.object({ students: z.array(z.object({}).passthrough()).min(1).max(5000) }),
 };

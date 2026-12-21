@@ -17,9 +17,9 @@ app.use(cors({ origin: cfg.clientUrl, credentials: true }));
 app.use(express.json({ limit: '2mb' }));
 app.use(mongoSanitize());
 app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, limit: 600, standardHeaders: true, legacyHeaders: false }));
+app.get('/health', (req, res) => res.json({ status: 'ok' }));
 if (cfg.isProd) app.use((req, res, next) => (req.secure || req.headers['x-forwarded-proto'] === 'https' ? next() : res.status(426).json({ message: 'HTTPS required' })));
 
-app.get('/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/api/docs', helmet({ contentSecurityPolicy: false }), swaggerUi.serve, swaggerUi.setup(spec));
 app.use('/api', routes);
 app.use(notFound);

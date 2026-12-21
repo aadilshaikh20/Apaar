@@ -10,6 +10,9 @@ const schema = new mongoose.Schema(
     severity: { type: String, enum: ['ERROR', 'WARNING'], required: true },
     message: { type: String, required: true },
     status: { type: String, enum: ['OPEN', 'RESOLVED', 'IGNORED'], default: 'OPEN', index: true },
+    resolutionNote: String,
+    resolvedBy: String,
+    resolvedAt: Date,
   },
   { timestamps: true }
 );

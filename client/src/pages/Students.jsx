@@ -21,7 +21,7 @@ const schema = z.object({
 });
 const CATS = ['GENERAL', 'OBC', 'SC', 'ST', 'EWS', 'PWD', 'NRI', 'OCI', 'FN'];
 
-function StudentForm({ institutions, initial, onDone, isAicte }) {
+export function StudentForm({ institutions, initial, onDone, isAicte }) {
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
     resolver: zodResolver(schema),
     defaultValues: initial ? { ...initial, contact: initial.contact || '' } : { gender: 'FEMALE', admissionCategory: 'GENERAL', enrolmentStatus: 'ACTIVE', academicYear: '2024-25', institutionId: institutions[0]?.id },
